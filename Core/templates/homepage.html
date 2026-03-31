@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+  <h1>My Notes</h1>
+
+  {% for note in notes %}
+    <div>
+      <p>{{ note.title }}</p>
+      <p>{{ note.content }}</p>
+      <a href="{% url 'delete_shi' note.pk %}">Delete</a>
+    </div>
+  {% empty %}
+    <p>No notes yet. <a href="{% url 'create_note' %}">Create one!</a></p>
+  {% endfor %}
+
+{% endblock %}}
